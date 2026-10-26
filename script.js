@@ -12,34 +12,64 @@
   $("gmap").href = `https://www.google.com/maps/search/?api=1&query=${LAT},${LNG}`;
   $("ymap").href = `https://yandex.uz/maps/?pt=${LNG},${LAT}&z=17&l=map`;
 
-  // ---------- Musiqa: ovozni silliq oshirish/pasaytirish
-  let target = 0.6;
-  let fadeTimer = null;
-  function fadeTo(v, ms = 1200) {
+  // ---------- Musiqa ovozi
+  // iPhone'da <audio>.volume ishlamaydi (doim 100%), shuning uchun ovoz Web Audio
+  // «gain» orqali boshqariladi. Eski brauzerlarda oddiy volume ishlatiladi.
+  let target = 0.6;     // slayderdagi daraja (0..1)
+  let muted = false;
+  let actx = null, gain = null, fadeTimer = null;
+  function setupAudio() {
+    if (actx) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      actx = new AC();
+      const src = actx.createMediaElementSource(music);
+      gain = actx.createGain();
+      gain.gain.value = 0;
+      src.connect(gain);
+      gain.connect(actx.destination);
+      music.volume = 1;
+    } catch (e) { actx = null; gain = null; }
+  }
+  const resume = () => { if (actx && actx.state !== "running") actx.resume().catch(() => {}); };
+  function applyVolume(ms = 0) {
+    const v = muted ? 0 : target;
+    if (gain) {
+      const t = actx.currentTime;
+      gain.gain.cancelScheduledValues(t);
+      gain.gain.setValueAtTime(gain.gain.value, t);
+      if (ms) gain.gain.linearRampToValueAtTime(v, t + ms / 1000);
+      else gain.gain.setValueAtTime(v, t);
+      return;
+    }
     clearInterval(fadeTimer);
-    const start = music.volume, steps = Math.max(1, Math.round(ms / 40));
+    if (!ms) { music.volume = v; return; }
+    const from = music.volume, steps = Math.max(1, Math.round(ms / 40));
     let i = 0;
     fadeTimer = setInterval(() => {
       i++;
-      music.volume = Math.min(1, Math.max(0, start + (v - start) * (i / steps)));
+      music.volume = Math.min(1, Math.max(0, from + (v - from) * (i / steps)));
       if (i >= steps) clearInterval(fadeTimer);
     }, 40);
   }
   function paintSound() {
-    const muted = music.muted || target === 0;
-    sound.classList.toggle("muted", muted);
-    sound.classList.toggle("low", !muted && target < 0.45);
+    const off = muted || target === 0;
+    sound.classList.toggle("muted", off);
+    sound.classList.toggle("low", !off && target < 0.45);
     sound.classList.toggle("playing", !music.paused);
-    $("muteBtn").textContent = muted ? "Yoqiş" : "Öçiriş";
+    $("muteBtn").textContent = off ? "Yoqiş" : "Öçiriş";
   }
   let musicOk = true;
   music.addEventListener("error", () => { musicOk = false; sound.hidden = true; });
 
   // ---------- Taklifnomani ochish
   $("openBtn").addEventListener("click", () => {
-    if (musicOk) {
-      music.volume = 0;
-      music.play().then(() => { fadeTo(target, 1800); paintSound(); }).catch(() => paintSound());
+    if (musicOk && !$("cover").classList.contains("opening")) {
+      setupAudio();
+      resume();
+      if (!gain) music.volume = 0;
+      music.play().then(() => { applyVolume(1800); paintSound(); }).catch(() => paintSound());
       sound.hidden = false;
     }
     const cover = $("cover");
@@ -62,6 +92,7 @@
   const panel = $("soundPanel");
   $("soundBtn").addEventListener("click", (e) => {
     e.stopPropagation();
+    resume();
     if (music.paused && musicOk) music.play().catch(() => {});
     panel.hidden = !panel.hidden;
     $("soundBtn").setAttribute("aria-expanded", String(!panel.hidden));
@@ -69,21 +100,22 @@
   panel.addEventListener("click", (e) => e.stopPropagation());
   document.addEventListener("click", () => { panel.hidden = true; $("soundBtn").setAttribute("aria-expanded", "false"); });
   $("vol").addEventListener("input", (e) => {
+    resume();
     target = e.target.value / 100;
-    clearInterval(fadeTimer);
-    music.muted = false;
-    music.volume = target;
+    muted = false;
+    applyVolume(0);
     paintSound();
   });
   $("muteBtn").addEventListener("click", () => {
-    if (music.muted || target === 0) {
-      music.muted = false;
+    resume();
+    if (muted || target === 0) {
+      muted = false;
       if (target === 0) { target = 0.6; $("vol").value = 60; }
-      music.volume = 0;
       if (music.paused) music.play().catch(() => {});
-      fadeTo(target, 600);
+      applyVolume(600);
     } else {
-      music.muted = true;
+      muted = true;
+      applyVolume(300);
     }
     paintSound();
   });
@@ -93,7 +125,7 @@
   let wasPlaying = false;
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) { wasPlaying = !music.paused; music.pause(); }
-    else if (wasPlaying) music.play().catch(() => {});
+    else if (wasPlaying) { resume(); music.play().catch(() => {}); }
   });
 
   // ---------- Teskari sanoq
@@ -118,7 +150,7 @@
       const r = await fetch("/api/tilaklar", { cache: "no-store" });
       const list = (await r.json()).tilaklar || [];
       box.innerHTML = list.length
-        ? list.map((w, k) => `<article class="wish" style="animation-delay:${Math.min(k, 6) * 0.06}s"><p>${esc(w.text)}</p><b>${HEART}${esc(w.name)}</b></article>`).join("")
+        ? list.map((w, k) => `<article class="wish" style="animation-delay:${Math.min(k, 6) * 0.06}s"><p>${esc(w.text)}</p><b>— ${esc(w.name)}</b></article>`).join("")
         : `<p class="wish-empty">Hozirça tilaklar yöq. Birinçi bölib siz yozing!</p>`;
     } catch (e) {
       box.innerHTML = "";
