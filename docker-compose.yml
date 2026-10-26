@@ -1,0 +1,26 @@
+# Serverda: test-platforma bilan bir Docker tarmog'ida.
+# Cloudflare tunnel sanjar-marjona.sanjarbekr.uz ni shu konteynerga (toy:80) yuboradi.
+#   Ishga tushirish / yangilash:  docker compose up -d --build
+services:
+  toy:
+    build: .
+    restart: unless-stopped
+    depends_on: [tilak]
+    networks: [platforma]
+
+  # Tilaklarni Telegram'ga yuboradi va tasdiqlanganlarini saqlaydi
+  tilak:
+    build: ./tilak
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - tilak-data:/data
+    networks: [platforma]
+
+volumes:
+  tilak-data:
+
+networks:
+  platforma:
+    external: true
+    name: test-platforma_default

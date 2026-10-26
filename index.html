@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sanjarbek & Marjona — Töy taklifnomasi</title>
+  <meta name="description" content="Sizni 12-dekabr, 2026-yil soat 18:00 da «Visol oqşomi» — nikoh töyimizga taklif etamiz. Duxçi töyxonasi." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0C1714" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sanjarbek & Marjona — Töy taklifnomasi" />
+  <meta property="og:description" content="12.12.2026 · 18:00 · «Visol oqşomi» · Duxçi töyxonasi" />
+  <meta property="og:url" content="https://sanjar-marjona.sanjarbekr.uz/" />
+  <meta property="og:image" content="https://sanjar-marjona.sanjarbekr.uz/assets/og.jpg" />
+  <meta property="og:image:alt" content="Sanjarbek va Marjona — töy taklifnomasi" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" crossorigin />
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <audio id="music" src="musiqa.mp3" loop preload="auto"></audio>
+  <canvas id="dust" aria-hidden="true"></canvas>
+
+  <!-- 1. Muqova: muhrlangan konvert -->
+  <section class="cover" id="cover" data-delay="2300">
+    <p class="cover-top">Sizga maxsus taklifnoma</p>
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="letter">
+        <span class="letter-k">Nikoh töyi</span>
+        <span class="letter-n">Sanjarbek<br /><i>&</i><br />Marjona</span>
+        <span class="letter-d">12 · 12 · 2026</span>
+      </div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <button class="seal" id="openBtn" aria-label="Taklifnomani oçiş">
+        <span>S<i>&</i>M</span>
+      </button>
+    </div>
+    <p class="cover-hint"><b>Muhrni bosing</b><br />taklifnoma musiqa bilan oçiladi ♪</p>
+  </section>
+
+  <!-- Ovoz tugmasi (yuqori o'ng burchak) -->
+  <div class="sound" id="sound" hidden>
+    <button class="sound-btn" id="soundBtn" aria-label="Musiqa ovozi" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9v6h4l5 4V5L8 9H4z" /><path class="w1" d="M16 9.5a3.5 3.5 0 0 1 0 5" /><path class="w2" d="M18.5 7a7 7 0 0 1 0 10" /><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5" /></svg>
+    </button>
+    <div class="sound-panel" id="soundPanel" hidden>
+      <input type="range" id="vol" min="0" max="100" value="60" aria-label="Ovoz balandligi" />
+      <button class="mute" id="muteBtn">Öçiriş</button>
+    </div>
+  </div>
+
+  <!-- 2. Asosiy taklifnoma -->
+  <main class="invite" id="invite" aria-hidden="true">
+    <section class="hero">
+      <svg class="arch" viewBox="0 0 320 460" aria-hidden="true">
+        <path class="a1" d="M10 450 V160 A150 150 0 0 1 310 160 V450 Z" />
+        <path class="a2" d="M22 438 V162 A138 138 0 0 1 298 162 V438 Z" />
+        <path class="a3" d="M160 10 l6 10 -6 10 -6 -10z" />
+      </svg>
+      <div class="hero-in">
+        <p class="kicker h1">Nikoh töyi</p>
+        <h1 class="names h2"><span class="foil">Sanjarbek</span><i class="amp">&</i><span class="foil">Marjona</span></h1>
+        <div class="hero-date h3">
+          <span>Şanba</span>
+          <b class="foil">12.12</b>
+          <span>2026</span>
+        </div>
+        <p class="hero-time h4">Soat 18:00 · Duxçi töyxonasi</p>
+      </div>
+      <div class="scroll-cue h5" aria-hidden="true"><i></i></div>
+    </section>
+
+    <section class="block text-block">
+      <div class="ornament r" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+      <p class="lead r">Aziz va qadrli mehmonimiz!</p>
+      <p class="r">Ikki qalb bir böladigan, hayotimizdagi eng baxtli kunimizda yonimizda bölişingizni çin dildan istaymiz.</p>
+      <p class="r">Sizni <b>«Visol oqşomi»</b> — nikoh töyimiz bazmiga samimiy taklif etamiz. Quvonçimizni siz bilan baham körsak, bu kun biz uçun yanada unutilmas böladi.</p>
+      <blockquote class="r">Iliq tilaklaringizni qoldirsangiz, biz uçun katta quvonç böladi.</blockquote>
+    </section>
+
+    <section class="block">
+      <p class="kicker r">Töygaça qoldi</p>
+      <div class="countdown r" id="countdown">
+        <div><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" /><circle class="p" id="ringD" cx="40" cy="40" r="36" /></svg><b id="cdD">0</b><span>kun</span></div>
+        <div><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" /><circle class="p" id="ringH" cx="40" cy="40" r="36" /></svg><b id="cdH">0</b><span>soat</span></div>
+        <div><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" /><circle class="p" id="ringM" cx="40" cy="40" r="36" /></svg><b id="cdM">0</b><span>daqiqa</span></div>
+        <div><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" /><circle class="p" id="ringS" cx="40" cy="40" r="36" /></svg><b id="cdS">0</b><span>soniya</span></div>
+      </div>
+    </section>
+
+    <section class="block details">
+      <p class="kicker r">Bazm</p>
+      <h3 class="r"><span class="foil">Visol oqşomi</span></h3>
+      <ul class="info">
+        <li class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg><div><small>Sana</small>12-dekabr, 2026 · Şanba</div></li>
+        <li class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg><div><small>Vaqt</small>Soat 18:00</div></li>
+        <li class="r"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg><div><small>Manzil</small>Duxçi töyxonasi</div></li>
+      </ul>
+      <div class="map-btns r">
+        <a class="btn" id="gmap" target="_blank" rel="noopener">Google xarita</a>
+        <a class="btn ghost" id="ymap" target="_blank" rel="noopener">Yandex xarita</a>
+      </div>
+    </section>
+
+    <section class="block wishes">
+      <p class="kicker r">Tilaklar</p>
+      <h3 class="r">Kelin-kuyovga <span class="foil">iliq söz</span></h3>
+      <p class="muted r">Tilak bildirsangiz, xursand bölamiz. Tilakingiz biz körib çiqqaçdan söng şu yerda paydo böladi.</p>
+      <button class="btn r" id="wishBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
+        Tilak yoziş
+      </button>
+      <div class="wish-wrap"><div class="hearts" id="hearts" aria-hidden="true"></div><div class="wish-list" id="wishList"></div></div>
+    </section>
+
+    <footer class="end">
+      <div class="ornament" aria-hidden="true"><i></i><span>✦</span><i></i></div>
+      <p class="r">Sizni intiqlik bilan kutamiz!</p>
+      <div class="mono r">S <i>&</i> M</div>
+    </footer>
+  </main>
+
+  <!-- Tilak yozish oynasi -->
+  <div class="modal" id="modal" hidden>
+    <form class="sheet" id="wishForm" novalidate>
+      <button type="button" class="close" id="closeModal" aria-label="Yopiş">✕</button>
+      <h3>Tilak yoziş</h3>
+      <label>Ismingiz<input name="name" maxlength="60" autocomplete="name" required /></label>
+      <label>Tilakingiz<textarea name="text" rows="5" maxlength="600" required></textarea></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button class="btn" type="submit" id="sendBtn">Yuboriş</button>
+      <p class="note" id="note" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="effects.js"></script>
+</body>
+</html>

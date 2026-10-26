@@ -1,0 +1,28 @@
+{
+	auto_https off
+}
+
+:80 {
+	root * /srv
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Robots-Tag noindex
+		-Server
+	}
+	handle /api/* {
+		request_body {
+			max_size 16KB
+		}
+		reverse_proxy tilak:8080
+	}
+	handle {
+		@static path *.css *.js *.svg *.jpg *.png *.woff2
+		header @static Cache-Control "public, max-age=3600"
+		@music path *.mp3
+		header @music Cache-Control "public, max-age=86400"
+		try_files {path} /index.html
+		file_server
+	}
+}
