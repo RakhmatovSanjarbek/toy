@@ -2,3 +2,5 @@
 FROM caddy:2.10
 COPY Caddyfile /etc/caddy/Caddyfile
 COPY . /srv/
+# Caddyfile sahifa sifatida ochilib qolmasin
+RUN rm -f /srv/Caddyfile
