@@ -18,8 +18,11 @@
 		reverse_proxy tilak:8080
 	}
 	handle {
-		@static path *.css *.js *.svg *.jpg *.png *.woff2
-		header @static Cache-Control "public, max-age=3600"
+		# html/css/js har safar tekshiriladi — yangilanish darhol ko'rinadi
+		@code path / *.html *.css *.js
+		header @code Cache-Control "no-cache"
+		@static path *.svg *.jpg *.png *.woff2
+		header @static Cache-Control "public, max-age=86400"
 		@music path *.mp3
 		header @music Cache-Control "public, max-age=86400"
 		try_files {path} /index.html
